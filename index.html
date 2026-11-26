@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grade 6 Grammar – Countable & Uncountable Nouns</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:#172033;background:linear-gradient(135deg,#eff6ff,#fdf2f8);min-height:100vh}
+.wrap{max-width:850px;margin:auto;padding:14px}.head{text-align:center;padding:14px 4px}.head h1{color:#1e3a8a;font-size:clamp(22px,5vw,32px);margin:6px}.head p{color:#64748b;margin:7px}
+.panel{background:white;border-radius:20px;padding:clamp(16px,4vw,25px);box-shadow:0 8px 28px #1e3a8a14;margin:12px 0}.hidden{display:none!important}
+h2{margin:0 0 12px;color:#1e3a8a}input{width:100%;padding:14px;border:2px solid #cbd5e1;border-radius:12px;font-size:18px;margin:10px 0}
+button{border:0;border-radius:12px;padding:13px 17px;font-size:16px;font-weight:700;cursor:pointer}.primary{background:#2563eb;color:#fff}.primary:disabled{background:#94a3b8;cursor:not-allowed}
+.notice{color:#b91c1c;font-weight:bold;min-height:22px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.tile{padding:16px;border-radius:15px;background:#eff6ff;border:1px solid #bfdbfe}.tile button{width:100%;margin-top:12px}
+.meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:bold;color:#64748b}.track{height:9px;background:#e2e8f0;border-radius:20px;overflow:hidden;margin:14px 0 22px}.bar{height:100%;background:linear-gradient(90deg,#2563eb,#8b5cf6);width:0}
+.question{font-size:clamp(19px,4vw,24px);font-weight:700;line-height:1.45;margin:18px 0}.options{display:grid;gap:10px}.opt{width:100%;text-align:left;background:#f1f5f9;color:#172033;border:2px solid transparent;line-height:1.4}.opt:hover:not(:disabled){border-color:#93c5fd}.opt:disabled{opacity:1;cursor:default}.opt.correct{background:#dcfce7;border-color:#22c55e;color:#14532d}.opt.wrong{background:#fee2e2;border-color:#ef4444;color:#7f1d1d}
+.feedback{padding:15px;border-radius:14px;margin-top:16px;line-height:1.55}.good{background:#f0fdf4;border:1px solid #86efac}.bad{background:#fef2f2;border:1px solid #fca5a5}.feedback strong{display:block;margin-bottom:6px}.translation{margin-top:8px;color:#334155}.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}.nav button{flex:1}
+.word{font-size:30px;font-weight:800;text-align:center;padding:20px;background:#fef3c7;border:2px dashed #f59e0b;border-radius:16px;margin:12px 0;touch-action:none;user-select:none;cursor:grab}
+.dropgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.drop{min-height:130px;border:3px dashed #93c5fd;border-radius:16px;padding:14px;text-align:center;background:#f8fbff;display:flex;flex-direction:column;justify-content:center;gap:8px}.drop strong{color:#1e40af}.drop.active{background:#dbeafe;border-color:#2563eb}.drop small{color:#64748b}
+.taprow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}.taprow button{background:#e0e7ff;color:#1e3a8a}
+.score{font-size:32px;font-weight:800;color:#2563eb}.muted{color:#64748b;font-size:13px}
+@media(max-width:500px){.wrap{padding:8px}.drop{min-height:115px;padding:8px}.word{font-size:26px}.nav button{padding:12px 8px}}
+</style></head>
+<body><div class="wrap">
+<header class="head"><h1>GRADE 6 – GRAMMAR PRACTICE</h1><p>COUNTABLE & UNCOUNTABLE NOUNS • MANY • MUCH • A FEW • A LITTLE</p></header>
+<section id="login" class="panel"><h2>Enter the password</h2><p>Nhập mật khẩu để bắt đầu làm bài.</p><input id="pw" type="password" inputmode="numeric" placeholder="Password"><button class="primary" onclick="unlock()">Start</button><div id="loginErr" class="notice"></div></section>
+<section id="home" class="panel hidden"><h2>Choose an exercise</h2><p>Mỗi câu chỉ được trả lời một lần. Sau khi trả lời, hệ thống sẽ khóa câu hỏi và hiển thị kết quả, giải thích tiếng Việt cùng nghĩa của cả câu.</p><div class="grid" id="tiles"></div></section>
+<section id="quiz" class="panel hidden"><div class="meta"><span id="part"></span><span id="count"></span><span id="scoreNow"></span></div><div class="track"><div id="progress" class="bar"></div></div><div id="prompt" class="question"></div><div id="answerArea"></div><div id="feedback"></div><div class="nav"><button class="primary" onclick="home()">Exercise list</button><button class="primary" id="next" disabled onclick="advance()">Next question</button></div></section>
+<section id="result" class="panel hidden"><h2>Exercise completed!</h2><div id="final" class="score"></div><p id="resultMsg"></p><button class="primary" onclick="home()">Back to exercises</button></section>
+</div>
+<script>
+const parts=[
+{title:"Exercise 1 – Drag and Drop",type:"drag",qs:[
+["apple","count","Apple là danh từ đếm được vì có thể đếm trực tiếp: one apple, two apples.","Quả táo."],
+["water","uncount","Water là danh từ không đếm được; không đếm trực tiếp bằng số.","Nước."],
+["book","count","Book là danh từ đếm được: one book, two books.","Quyển sách."],
+["rice","uncount","Rice là danh từ không đếm được; không dùng dạng số nhiều trong nghĩa thông thường.","Gạo / cơm."],
+["sugar","uncount","Sugar là danh từ không đếm được; thường dùng much hoặc a little.","Đường."],
+["egg","count","Egg là danh từ đếm được: one egg, two eggs.","Quả trứng."],
+["sand","uncount","Sand là danh từ không đếm được; không đếm trực tiếp từng hạt.","Cát."],
+["banana","count","Banana là danh từ đếm được: one banana, two bananas.","Quả chuối."],
+["milk","uncount","Milk là danh từ không đếm được; thường dùng much hoặc a little.","Sữa."],
+["orange","count","Orange là danh từ đếm được: one orange, two oranges.","Quả cam."],
+["bread","uncount","Bread là danh từ không đếm được trong cách dùng thông thường.","Bánh mì."],
+["chair","count","Chair là danh từ đếm được: one chair, two chairs.","Cái ghế."],
+["salt","uncount","Salt là danh từ không đếm được; thường dùng much hoặc a little.","Muối."],
+["student","count","Student là danh từ đếm được: one student, two students.","Học sinh."],
+["money","uncount","Money là danh từ không đếm được; không nói one money hoặc two moneys trong nghĩa thông thường.","Tiền."],
+["carrot","count","Carrot là danh từ đếm được: one carrot, two carrots.","Củ cà rốt."]
+]},
+{title:"Exercise 2 – Choose the correct answer",type:"mc",qs:[
+["There are ______ apples on the table.",["much","many","a little","little"],1,"Apples là danh từ đếm được số nhiều nên dùng many.","Có nhiều quả táo trên bàn."],
+["How ______ water do you drink every day?",["many","a few","much","few"],2,"Water là danh từ không đếm được nên dùng How much.","Bạn uống bao nhiêu nước mỗi ngày?"],
+["I have ______ books in my school bag.",["a little","much","a few","little"],2,"Books là danh từ đếm được số nhiều; a few nghĩa là một vài.","Tôi có một vài quyển sách trong cặp."],
+["There is ______ sugar in my coffee.",["a few","many","a little","few"],2,"Sugar là danh từ không đếm được; a little nghĩa là một ít.","Có một ít đường trong cà phê của tôi."],
+["How ______ students are there in your class?",["much","many","little","a little"],1,"Students là danh từ đếm được số nhiều nên dùng How many.","Có bao nhiêu học sinh trong lớp của bạn?"],
+["My mother buys ______ rice every week.",["many","a few","much","few"],2,"Rice là danh từ không đếm được; much dùng để hỏi hoặc nói về lượng lớn, đặc biệt trong phủ định và nghi vấn. Trong các lựa chọn, much là đáp án phù hợp theo bài tập.","Mẹ tôi mua nhiều gạo mỗi tuần."],
+["There are ______ eggs in the fridge.",["a little","much","a few","little"],2,"Eggs là danh từ đếm được số nhiều; a few nghĩa là một vài.","Có một vài quả trứng trong tủ lạnh."],
+["We don't have ______ milk.",["many","much","a few","few"],1,"Milk là danh từ không đếm được; much thường dùng trong câu phủ định.","Chúng tôi không có nhiều sữa."],
+["She has ______ friends at school.",["a little","much","a few","little"],2,"Friends là danh từ đếm được số nhiều nên dùng a few.","Cô ấy có một vài người bạn ở trường."],
+["There isn't ______ salt in the soup.",["many","a few","much","few"],2,"Salt là danh từ không đếm được; much dùng trong câu phủ định.","Không có nhiều muối trong món súp."]
+]},
+{title:"Exercise 3 – Choose the correct answer",type:"mc",qs:[
+["There are ______ bananas in the basket.",["many","much","a little","little"],0,"Bananas là danh từ đếm được số nhiều nên dùng many.","Có nhiều quả chuối trong giỏ."],
+["I need ______ water.",["many","a little","a few","few"],1,"Water là danh từ không đếm được; a little nghĩa là một ít.","Tôi cần một ít nước."],
+["How ______ books do you have?",["much","many","little","a little"],1,"Books là danh từ đếm được số nhiều nên dùng How many.","Bạn có bao nhiêu quyển sách?"],
+["How ______ milk is there in the bottle?",["many","much","a few","few"],1,"Milk là danh từ không đếm được nên dùng How much.","Có bao nhiêu sữa trong chai?"],
+["She has ______ pencils in her pencil case.",["a few","a little","much","little"],0,"Pencils là danh từ đếm được số nhiều; a few nghĩa là một vài.","Cô ấy có một vài cây bút chì trong hộp bút."],
+["There is ______ rice in the bowl.",["a few","many","a little","few"],2,"Rice là danh từ không đếm được; a little nghĩa là một ít.","Có một ít cơm trong bát."],
+["We don't have ______ eggs.",["much","many","a little","little"],1,"Eggs là danh từ đếm được số nhiều; many dùng trong câu phủ định.","Chúng tôi không có nhiều trứng."],
+["My father puts ______ sugar in his tea.",["a few","a little","many","few"],1,"Sugar là danh từ không đếm được nên dùng a little.","Bố tôi cho một ít đường vào trà."],
+["There are ______ students in the classroom.",["much","many","a little","little"],1,"Students là danh từ đếm được số nhiều nên dùng many.","Có nhiều học sinh trong lớp học."],
+["I want ______ bread for breakfast.",["a few","many","a little","few"],2,"Bread là danh từ không đếm được; a little nghĩa là một ít.","Tôi muốn một ít bánh mì cho bữa sáng."]
+]},
+{title:"Exercise 4 – Choose the correct noun",type:"mc",qs:[
+["I need some (apple / apples) to make a fruit salad.",["apple","apples"],1,"Some đi với danh từ đếm được số nhiều trong câu này; chọn apples.","Tôi cần một ít táo để làm món salad trái cây."],
+["There is some (rice / rices) in the kitchen.",["rice","rices"],0,"Rice là danh từ không đếm được, không thêm -s trong cách dùng này.","Có một ít gạo trong bếp."],
+["My mother buys two (book / books).",["book","books"],1,"Sau số đếm two, danh từ đếm được phải ở dạng số nhiều: books.","Mẹ tôi mua hai quyển sách."],
+["We need some (sugar / sugars).",["sugar","sugars"],0,"Sugar là danh từ không đếm được nên không thêm -s trong nghĩa thông thường.","Chúng ta cần một ít đường."],
+["There are five (student / students) in the room.",["student","students"],1,"Sau số đếm five, danh từ đếm được phải ở dạng số nhiều: students.","Có năm học sinh trong phòng."],
+["I drink a glass of (water / waters).",["water","waters"],0,"Water là danh từ không đếm được; glass of là đơn vị đo lường.","Tôi uống một cốc nước."],
+["There are three (egg / eggs) on the plate.",["egg","eggs"],1,"Sau số đếm three, danh từ đếm được phải ở dạng số nhiều: eggs.","Có ba quả trứng trên đĩa."],
+["I want some (bread / breads).",["bread","breads"],0,"Bread là danh từ không đếm được trong cách dùng thông thường.","Tôi muốn một ít bánh mì."],
+["She has two (banana / bananas).",["banana","bananas"],1,"Sau số đếm two, danh từ đếm được phải ở dạng số nhiều: bananas.","Cô ấy có hai quả chuối."],
+["There is some (sand / sands) on the beach.",["sand","sands"],0,"Sand là danh từ không đếm được trong nghĩa cát trên bãi biển.","Có một ít cát trên bãi biển."]
+]}
+];
+let partIndex=0,qIndex=0,score=0,locked=false,results=parts.map(()=>null),dragChosen=false;
+const el=id=>document.getElementById(id);
+function unlock(){if(el("pw").value==="367"){el("login").classList.add("hidden");el("home").classList.remove("hidden");drawHome()}else el("loginErr").textContent="Incorrect password. Please try again."}
+el("pw").addEventListener("keydown",e=>{if(e.key==="Enter")unlock()});
+function drawHome(){el("tiles").innerHTML="";parts.forEach((p,i)=>{let d=document.createElement("div");d.className="tile";d.innerHTML=`<b>${p.title}</b><p class="muted">${p.qs.length} questions</p><p class="muted">${results[i]?"Completed":"Not started"}</p>${results[i]?`<div class="score">${results[i]}/${p.qs.length}</div>`:""}`;let b=document.createElement("button");b.className="primary";b.textContent=results[i]?"View score":"Start";b.onclick=()=>start(i);d.appendChild(b);el("tiles").appendChild(d)})}
+function start(i){partIndex=i;qIndex=0;score=0;el("home").classList.add("hidden");el("result").classList.add("hidden");el("quiz").classList.remove("hidden");showQ()}
+function showQ(){locked=false;let p=parts[partIndex],q=p.qs[qIndex];el("part").textContent=p.title;el("count").textContent=`Question ${qIndex+1} / ${p.qs.length}`;el("scoreNow").textContent=`Score: ${score}`;el("progress").style.width=`${qIndex/p.qs.length*100}%`;el("prompt").textContent=p.type==="drag"?"Drag the word into the correct group.":q[0];el("feedback").innerHTML="";el("feedback").className="";el("next").disabled=true;el("next").textContent=qIndex===p.qs.length-1?"See result":"Next question";
+if(p.type==="mc"){el("answerArea").innerHTML='<div class="options" id="opts"></div>';q[1].forEach((v,j)=>{let b=document.createElement("button");b.className="opt";b.textContent=String.fromCharCode(65+j)+". "+v;b.onclick=()=>mark(j);el("opts").appendChild(b)})}
+else{el("answerArea").innerHTML=`<div class="word" id="dragWord" draggable="true">${q[0]}</div><div class="dropgrid"><div class="drop" data-kind="count"><strong>COUNTABLE NOUNS</strong><small>Danh từ đếm được</small><span>Drop here</span></div><div class="drop" data-kind="uncount"><strong>UNCOUNTABLE NOUNS</strong><small>Danh từ không đếm được</small><span>Drop here</span></div></div><div class="taprow"><span class="muted">On a phone: tap the word, then tap a category.</span></div>`;
+let w=el("dragWord");w.addEventListener("dragstart",e=>e.dataTransfer.setData("text/plain","word"));document.querySelectorAll(".drop").forEach(z=>{z.addEventListener("dragover",e=>{e.preventDefault();z.classList.add("active")});z.addEventListener("dragleave",()=>z.classList.remove("active"));z.addEventListener("drop",e=>{e.preventDefault();z.classList.remove("active");submitDrag(z.dataset.kind) });z.addEventListener("click",()=>{if(dragChosen)submitDrag(z.dataset.kind)})});w.addEventListener("click",()=>{dragChosen=true;w.style.outline="3px solid #2563eb";document.querySelector(".taprow").innerHTML="<b>Now tap COUNTABLE or UNCOUNTABLE.</b>"})}
+}
+function showFeedback(correct,explain,translation,answer){el("feedback").className="feedback "+(correct?"good":"bad");el("feedback").innerHTML=`<strong>${correct?"✓ Correct!":"✗ Incorrect!"}</strong><div><b>Correct answer:</b> ${answer}</div><div style="margin-top:7px"><b>Giải thích:</b> ${explain}</div><div class="translation"><b>Nghĩa tiếng Việt cả câu/từ:</b> ${translation}</div>`;el("next").disabled=false;el("progress").style.width=`${(qIndex+1)/parts[partIndex].qs.length*100}%`}
+function mark(chosen){if(locked)return;locked=true;let q=parts[partIndex].qs[qIndex],correct=chosen===q[2];if(correct)score++;[...el("opts").children].forEach((b,j)=>{b.disabled=true;if(j===q[2])b.classList.add("correct");if(j===chosen&&!correct)b.classList.add("wrong")});el("scoreNow").textContent=`Score: ${score}`;showFeedback(correct,q[3],q[4],q[1][q[2]])}
+function submitDrag(kind){if(locked)return;locked=true;let q=parts[0].qs[qIndex],correct=kind===q[1];if(correct)score++;document.querySelectorAll(".drop").forEach(z=>{z.style.pointerEvents="none";z.style.opacity=".75"});el("dragWord").style.cursor="default";el("scoreNow").textContent=`Score: ${score}`;showFeedback(correct,q[2],q[3],q[1]==="count"?"COUNTABLE NOUN":"UNCOUNTABLE NOUN")}
+function advance(){if(!locked)return;if(qIndex<parts[partIndex].qs.length-1){qIndex++;showQ()}else{results[partIndex]=score;el("quiz").classList.add("hidden");el("result").classList.remove("hidden");el("final").textContent=`${score} / ${parts[partIndex].qs.length}`;el("resultMsg").textContent=`Bạn đã hoàn thành ${parts[partIndex].title}. Mỗi câu chỉ được trả lời một lần. Kết quả đã được ghi nhận trong phiên làm bài này.`}}
+function home(){el("quiz").classList.add("hidden");el("result").classList.add("hidden");el("home").classList.remove("hidden");drawHome()}
+</script></body></html>
